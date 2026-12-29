@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dom Machado Pizzaria</title>
+<meta name="description" content="Pizza artesanal do chef Elder Machado em Itaporã, MS. Veja o cardápio com preços, monte seu pedido e envie pelo WhatsApp. Terça a domingo, das 18h30 às 22h45.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/icone.png" type="image/png"><link rel="apple-touch-icon" href="img/icone.png">
+<link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.css">
+<script>try{if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&document.createElement("canvas").getContext("webgl2"))document.documentElement.classList.add("tem3d")}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Dom Machado Pizzaria","servesCuisine":"Pizza","telephone":"+55 67 99677-1859","menu":"https://dommachadopizzaria.menudino.com/","paymentAccepted":"Dinheiro, cartão de crédito, cartão de débito","address":{"@type":"PostalAddress","streetAddress":"Rua Aral Moreira, 640, Centro","addressLocality":"Itaporã","addressRegion":"MS","postalCode":"79890-007","addressCountry":"BR"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"18:30","closes":"22:45"},"sameAs":["https://www.instagram.com/pizzariadommachado/"]}</script>
+</head>
+<body id="inicio">
+<header><div class="c">
+  <a class="marca" href="#inicio"><img src="img/logo-horizontal.png" width="828" height="132" alt="Dom Machado Pizzaria"></a>
+  <nav aria-label="Principal"><a href="#cardapio">Cardápio</a><a href="#festa">Festas</a><a href="#chef">O chef</a><a href="#casa">Onde fica</a></nav>
+  <button type="button" class="bt" id="abrir"><span>Pedido</span> <b id="conta">0</b></button>
+</div></header>
+
+<main>
+<section class="capa"><div class="palco">
+<canvas id="tela3d" aria-hidden="true"></canvas>
+<div class="c">
+  <div>
+    <h1>Qual vai ser a de hoje?</h1>
+    <p class="sub">Pizza artesanal do chef Elder Machado, em Itaporã. <strong id="status">Terça a domingo, das 18h30 às 22h45.</strong> <a href="#cardapio">Ver cardápio</a></p>
+    <div id="ficha"></div>
+  </div>
+  <div class="roda" id="roda" role="group" aria-label="Oito sabores da casa"><div id="gira"></div></div>
+</div>
+<div class="c conta">
+  <h2>O que tem em cada camada</h2>
+  <ol class="camadas"><li><h3>Cobertura</h3><p>Ingredientes escolhidos a dedo pelo chef.</p></li><li><h3>Mussarela</h3><p>Em várias premium, vai em dobro.</p></li><li><h3>Molho</h3><p>De tomates assados.</p></li><li><h3>Massa</h3><p>Artesanal, com borda que você pode rechear.</p></li></ol>
+</div>
+</div></section>
+
+<section class="cardapio" id="cardapio"><div class="c">
+  <div class="topo">
+    <div><h2>Cardápio</h2><p>Toque no preço para pedir. A meio a meio e a borda você escolhe no pedido.</p></div>
+    <div class="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input id="busca" type="search" placeholder="Bacon, frango, morango..." aria-label="Buscar no cardápio por sabor ou ingrediente" autocomplete="off"></div>
+  </div>
+  <div class="abas"><div id="abas" role="group" aria-label="Categorias"></div></div>
+  <div id="itens"></div>
+  <p class="nota">M é média, G é grande. Preços em reais, confirmados pela pizzaria no WhatsApp.</p>
+</div></section>
+
+<section class="semana"><div class="c">
+  <h2>Três noites com motivo a mais</h2>
+  <ul id="promos"></ul>
+  <a class="bt o" id="zap-promo" target="_blank" rel="noopener">Perguntar as condições</a>
+</div></section>
+
+<section class="festa" id="festa"><div class="c">
+  <h2>Rodízio só para a sua turma</h2>
+  <p class="frase">Somos <input id="pessoas" type="number" min="11" max="999" value="20" inputmode="numeric" aria-label="Número de pessoas"> pessoas, queremos <select id="onde" aria-label="Local"><option>na pizzaria</option><option>na nossa festa</option></select> no dia <input id="dia" type="date" aria-label="Data">, para <input id="motivo" maxlength="60" placeholder="um aniversário" aria-label="Ocasião">.</p>
+  <div class="par"><a class="bt am" id="zap-festa" target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a><p>Na pizzaria, para grupos com mais de 10 pessoas. Na sua festa, a equipe leva a estrutura, assa na hora e serve os convidados.</p></div>
+</div></section>
+
+<section class="chef" id="chef"><div class="c">
+  <img src="img/costela-inteira.jpg" width="1260" height="1251" loading="lazy" alt="Pizza de costela desfiada inteira, com cream cheese, cebola roxa, cebolinha e pimenta biquinho, segurada por alguém da equipe">
+  <div class="t">
+    <h2>O Dom veio de um pedido</h2>
+    <p>Elder Carvalho Machado pediu a Deus o dom de cozinhar, para deixar as pessoas mais felizes. Do pedido e do sobrenome nasceu o Dom Machado.</p>
+    <p>Autodidata, ele estuda, testa e vai a São Paulo sempre que pode atrás de ideias novas.</p>
+  </div>
+</div></section>
+
+<section class="casa" id="casa">
+  <div class="c">
+    <img src="img/fachada.jpg" width="1391" height="663" loading="lazy" alt="Fachada da pizzaria à noite: parede laranja, tijolinho e a placa preta redonda da Dom Machado">
+    <h2>Vem pizzar com a gente</h2>
+    <dl><div><dt>Endereço</dt><dd>Rua Aral Moreira, 640, Centro, Itaporã</dd></div><div><dt>Horário</dt><dd>Terça a domingo, das 18h30 às 22h45</dd></div><div><dt>Entrega</dt><dd>De 60 a 70 minutos. Também tem retirada e salão</dd></div><div><dt>Pagamento</dt><dd>Dinheiro, crédito ou débito</dd></div></dl>
+    <div class="acoes"><a class="bt" href="https://www.google.com/maps/search/?api=1&amp;query=Pizzaria+Dom+Machado+Rua+Aral+Moreira+640+Itapor%C3%A3+MS" target="_blank" rel="noopener">Como chegar</a><a class="bt o" id="zap-oi" target="_blank" rel="noopener">WhatsApp (67) 99677-1859</a><a class="bt o" href="https://www.instagram.com/pizzariadommachado/" target="_blank" rel="noopener">Instagram</a></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="c"><img class="logo" src="img/logo-amarelo.png" width="640" height="339" loading="lazy" alt="Dom Machado Pizzaria"><p class="mapa"><a href="#cardapio">Cardápio</a><a href="#festa">Festas</a><a href="#chef">O chef</a><a href="#casa">Onde fica</a></p><p>Itaporã, Mato Grosso do Sul<br>dommachadopizzaria@gmail.com<br><a href="https://dommachadopizzaria.menudino.com/" target="_blank" rel="noopener">Pedir pelo cardápio on-line</a></p></div></footer>
+
+<div id="barra"><button type="button" class="bt am" id="abrir2"><span>Ver pedido</span><span id="soma"></span></button></div>
+<p class="sr" id="aviso" role="status"></p>
+
+<dialog id="pedido" aria-labelledby="tit">
+  <div class="cab"><h2 id="tit">Seu pedido</h2><button type="button" class="x" id="fechar" aria-label="Fechar pedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <div class="corpo">
+    <div id="linhas"></div>
+    <div id="dados">
+      <fieldset class="jeito"><legend>Como vai ser?</legend><label><input type="radio" name="jeito" value="Entrega" checked>Entrega</label><label><input type="radio" name="jeito" value="Retirada">Retirada</label><label><input type="radio" name="jeito" value="Comer no salão">No salão</label></fieldset>
+      <div class="campos">
+        <label>Seu nome<input id="nome" autocomplete="name" maxlength="60"></label>
+        <label id="l-end">Endereço da entrega<input id="endereco" autocomplete="street-address" maxlength="140" placeholder="Rua, número, bairro e referência"></label>
+        <label>Pagamento<select id="pagar"><option>Cartão de crédito</option><option>Cartão de débito</option><option>Dinheiro</option></select></label>
+        <label>Observação<input id="obs" maxlength="160" placeholder="Sem azeitona, troco para 100..."></label>
+      </div>
+    </div>
+  </div>
+  <div class="pe" id="pe"><div class="tot"><span>Total</span><span id="total"></span></div><p id="recado"></p><a class="bt am" id="enviar" target="_blank" rel="noopener">Abrir no WhatsApp</a></div>
+</dialog>
+<script src="js/dados.js"></script><script src="js/site.js"></script>
+<script type="module" src="js/pizza3d.js" onerror="document.documentElement.classList.remove('tem3d')"></script>
+</body>
+</html>
