@@ -143,7 +143,7 @@ async function iniciar() {
   const puxar = sel => {
     const f = fatias[sel], forca = f.sai;
     for (const x of fios) {
-      x.m.visible = forca > .04; if (!x.m.visible) continue;
+      x.m.visible = forca > .04 && entrada >= 1 && !fatias[(sel + x.lado + 8) % 8].pulo; if (!x.m.visible) continue;
       ponto(f, x.r, x.lado, va); ponto(fatias[(sel + x.lado + 8) % 8], prende(x.r + .04 + x.dr, .05, .8), -x.lado, vb); tg.subVectors(vb, va);
       const comp = tg.length(); tg.normalize(); n1.crossVectors(tg, up).normalize(); n2.crossVectors(n1, tg);
       const arr = x.m.geometry.attributes.position.array;
@@ -180,8 +180,8 @@ async function iniciar() {
   const vai = (a, b, k, dt) => mistura(a, b, 1 - Math.exp(-k * dt));
   function quadro(agora) {
     if (!visivel || document.hidden) { rodando = false; return; }
-    const dt = Math.min(.05, (agora - antes) / 1000), t = agora / 1000; antes = agora;
-    pa = vai(pa, p, 9, dt); entrada = Math.min(1, entrada + dt / 1.5); sx = vai(sx, mx, 4, dt); sy = vai(sy, my, 4, dt); if (!livre) ang = vai(ang, alvoAng, 6, dt);
+    const real = Math.max(0, (agora - antes) / 1000), dt = Math.min(.12, real), t = agora / 1000; antes = agora;
+    pa = vai(pa, p, 9, dt); entrada = pa > .03 ? 1 : Math.min(1, entrada + Math.min(.3, real) / 1.4); sx = vai(sx, mx, 4, dt); sy = vai(sy, my, 4, dt); if (!livre) ang = vai(ang, alvoAng, 6, dt);
     const abre = passo(.12, .42, pa) * (1 - passo(.72, .92, pa)), conta = passo(.1, .4, pa), cima = passo(.74, 1, pa), heroi = 1 - passo(.04, .14, pa);
     const el = mistura(mistura(q0.el, q1.el, conta), 84, cima) * G, d = mistura(mistura(q0.d, q1.d, conta), q0.d * (largo ? .78 : .7), cima), cx = mistura(mistura(q0.cx, q1.cx, conta), .5, cima), cy = mistura(mistura(q0.cy, q1.cy, conta), .55, cima);
     const g = vao * abre, alvoY = g * 1.5 + .05;
@@ -189,7 +189,7 @@ async function iniciar() {
     pizza.rotation.set(sy * .05 * heroi + Math.sin(t * .8) * .012, -(ang * G + pa * 3.4), -sx * .05 * heroi);
 
     fatias.forEach((f, i) => {
-      const cai = passo(0, 1, prende(entrada * 2.1 - i * .15, 0, 1)), quer = i === frente && !f.fila && !f.vira ? heroi * cai : 0; f.sai = vai(f.sai, quer, 5, dt); 
+      const cai = passo(0, 1, prende(entrada * 2.1 - i * .15, 0, 1)), quer = i === frente && !f.fila && !f.vira && entrada >= 1 ? heroi : 0; f.sai = vai(f.sai, quer, 5, dt); 
       if (f.fila && (f.fila.espera -= dt) <= 0 && !f.vira) { f.vira = true; f.pulo = 1; }
       f.pulo = Math.max(0, f.pulo - dt * 1.7); if (f.vira && f.fila && f.pulo < .5) { vestir(f, i, f.fila.s); f.fila = null; } if (f.pulo === 0) f.vira = false;
       const a = i * 45 * G, o = f.sai * .25 + .004, s = Math.sin(f.pulo * Math.PI) * (f.vira ? .5 : .3);
@@ -208,7 +208,7 @@ async function iniciar() {
     });
     R.render(cena, cam);
     // Aparelho lento: menos pontos e sem sombra projetada
-    if (entrada >= 1 && nivel < 2 && (lento = lento * .96 + (agora - ultimo) * .04) > 30 && ++conta60 > 70) { nivel++; conta60 = 0; lento = 16; R.setPixelRatio(nivel === 1 ? 1.1 : .85); if (nivel === 2) sol.castShadow = false; }
+    if (entrada >= 1 && nivel < 2 && (lento = lento * .9 + Math.min(200, agora - ultimo) * .1) > 26 && ++conta60 > 24) { nivel++; conta60 = 0; lento = 16; R.setPixelRatio(nivel === 1 ? 1.1 : .85); if (nivel === 2) sol.castShadow = false; }
     ultimo = agora; requestAnimationFrame(quadro);
   }
 
